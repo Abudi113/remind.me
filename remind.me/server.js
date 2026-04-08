@@ -5,7 +5,6 @@ const path = require('path');
 const bcrypt = require('bcryptjs');
 const { v4: uuidv4 } = require('uuid');
 const startCronJobs = require('./cron.js');
-const config = require('./config');
 
 const prisma = new PrismaClient();
 const app = express();
@@ -456,15 +455,36 @@ app.get('/api/webhook', (req, res) => {
 const https = require('https');
 
 function sendMeta(phone, text) {
-  if (!config.META_ACCESS_TOKEN || config.META_ACCESS_TOKEN === "DEIN_META_ACCESS_TOKEN") {
-    console.log(`\n=================================================`);
-    console.log(`🟢 [SIMULIERTE WHATSAPP AN ${phone}]:\n${text}`);
-    console.log(`=================================================\n`);
+  const META_ACCESS_TOKEN = process.env.META_ACCESS_TOKEN;
+  const META_PHONE_NUMBER_ID = process.env.META_PHONE_NUMBER_ID;
+
+  if (!META_ACCESS_TOKEN || META_ACCESS_TOKEN === "DEIN_META_ACCESS_TOKEN") {
+    console.log("[Meta API] Senden übersprungen (API-Token fehlt).");
     return;
   }
+  
+  // Telefonnummer muss im Format ohne '+' und ohne führende Null sein z.B. "49151..."
   const cleanPhone = phone.replace('+', '').replace(/^00/, '');
-  const payload = JSON.stringify({ messaging_product: "whatsapp", recipient_type: "individual", to: cleanPhone, type: "text", text: { preview_url: false, body: text } });
-  const options = { hostname: 'graph.facebook.com', port: 443, path: `/v21.0/${config.META_PHONE_NUMBER_ID}/messages`, method: 'POST', headers: { 'Authorization': `Bearer ${config.META_ACCESS_TOKEN}`, 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(payload) } };
+
+  const payload = JSON.stringify({
+    messaging_product: "whatsapp",
+    recipient_type: "individual",
+    to: cleanPhone,
+    type: "text",
+    text: { preview_url: false, body: text }
+  });
+
+  const options = {
+    hostname: 'graph.facebook.com',
+    port: 443,
+    path: `/v21.0/${META_PHONE_NUMBER_ID}/messages`,
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${META_ACCESS_TOKEN}`,
+      'Content-Type': 'application/json',
+      'Content-Length': Buffer.byteLength(payload)
+    }
+  };
   const req = https.request(options);
   req.on('error', err => console.error(`[WhatsApp Error] ${err.message}`));
   req.write(payload);
