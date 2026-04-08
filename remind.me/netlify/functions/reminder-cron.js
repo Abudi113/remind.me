@@ -2,10 +2,12 @@ const { schedule } = require("@netlify/functions");
 const { PrismaClient } = require('@prisma/client');
 const prisma = new PrismaClient();
 const https = require('https');
-const config = require('../../config');
 
 function sendMetaWhatsApp(phone, text) {
-  if (!config.META_ACCESS_TOKEN || config.META_ACCESS_TOKEN === "DEIN_META_ACCESS_TOKEN") {
+  const META_ACCESS_TOKEN = process.env.META_ACCESS_TOKEN;
+  const META_PHONE_NUMBER_ID = process.env.META_PHONE_NUMBER_ID;
+
+  if (!META_ACCESS_TOKEN || META_ACCESS_TOKEN === "DEIN_META_ACCESS_TOKEN") {
     console.log("[Meta API] Senden übersprungen (API-Token fehlt).");
     return;
   }
@@ -22,10 +24,10 @@ function sendMetaWhatsApp(phone, text) {
   const options = {
     hostname: 'graph.facebook.com',
     port: 443,
-    path: `/v21.0/${config.META_PHONE_NUMBER_ID}/messages`,
+    path: `/v21.0/${META_PHONE_NUMBER_ID}/messages`,
     method: 'POST',
     headers: {
-      'Authorization': `Bearer ${config.META_ACCESS_TOKEN}`,
+      'Authorization': `Bearer ${META_ACCESS_TOKEN}`,
       'Content-Type': 'application/json',
       'Content-Length': Buffer.byteLength(payload)
     }
@@ -48,16 +50,21 @@ const cronHandler = async function(event, context) {
   try {
     const testAppointments = await prisma.appointment.findMany({
       where: { status: 'booked' },
-      include: { patient: true }
+      include: { patient: { include: { conversationState: true } } }
     });
 
-    if (testAppointments.length > 0) {
-      const testApp = testAppointments[0];
+    // Nur Termine nehmen, die noch NICHT gerade in einer Bestätigungs-Warteschleife stecken
+    const openAppointments = testAppointments.filter(app => 
+      !app.patient?.conversationState || app.patient.conversationState.relatedAppointmentId !== app.id
+    );
+
+    if (openAppointments.length > 0) {
+      const testApp = openAppointments[0];
       const timeStr = new Date(testApp.startTime).toLocaleTimeString('de-DE', {hour: '2-digit', minute:'2-digit'});
       const dateStr = new Date(testApp.startTime).toLocaleDateString('de-DE');
       
       const msg = `Hallo ${testApp.patient.name} 👋,\nErinnerung an deinen Termin am ${dateStr} um ${timeStr} Uhr.\nBitte antworte mit JA oder NEIN, um zu bestätigen oder abzusagen.`;
-      const phoneToSend = config.TEST_PHONE_NUMBER || testApp.patient.phone;
+      const phoneToSend = process.env.TEST_PHONE_NUMBER || testApp.patient.phone;
       
       sendMetaWhatsApp(phoneToSend, msg);
       
