@@ -654,9 +654,12 @@ app.post('/api/webhook', async (req, res) => {
 // SERVER & CRONJOBS
 // ==========================================
 
-startCronJobs();
+if (require.main === module) {
+  startCronJobs();
+  app.listen(PORT, () => {
+    console.log(`🚀 remind.me Backend läuft auf http://localhost:${PORT}`);
+    console.log(`   Frontend ist erreichbar unter http://localhost:${PORT}/dashboard.html`);
+  });
+}
 
-app.listen(PORT, () => {
-  console.log(`🚀 remind.me Backend läuft auf http://localhost:${PORT}`);
-  console.log(`   Frontend ist erreichbar unter http://localhost:${PORT}/dashboard.html`);
-});
+module.exports = app;
