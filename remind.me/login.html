@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login – remind.me</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-icon">⏰</span>
+        <span class="logo-text">remind<span class="logo-dot">.me</span></span>
+      </a>
+      <a href="register.html" class="nav-cta">Neu hier? Registrieren</a>
+    </div>
+  </nav>
+
+  <div class="auth-page">
+    <div class="auth-card">
+      <h2>Willkommen zurück</h2>
+      <p class="auth-subtitle">Logge dich in dein Dashboard ein.</p>
+      
+      <div id="loginError" style="display:none; background:rgba(255,107,107,0.12); border:1px solid rgba(255,107,107,0.3); color:#FF6B6B; padding:12px 16px; border-radius:10px; font-size:0.85rem; margin-bottom:20px; text-align:left;"></div>
+
+      <form id="loginForm" class="auth-form">
+        <div class="form-group">
+          <label for="email">E-Mail</label>
+          <input type="email" id="email" required placeholder="hallo@praxis.de" autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="password">Passwort</label>
+          <input type="password" id="password" required placeholder="••••••••" autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="loginBtn" style="margin-top: 10px;">Einloggen</button>
+      </form>
+      
+      <div class="auth-footer">
+        Noch kein Konto? <a href="register.html">Jetzt registrieren</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Redirect if already logged in
+    if (localStorage.getItem('remindme_token')) {
+      window.location.href = 'dashboard.html';
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('loginBtn');
+      const errorDiv = document.getElementById('loginError');
+      
+      btn.innerHTML = '<span style="display:inline-flex;align-items:center;gap:8px;"><svg width="16" height="16" viewBox="0 0 24 24" style="animation:spin 1s linear infinite;"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="30 70" stroke-linecap="round"/></svg> Wird geladen...</span>';
+      btn.disabled = true;
+      errorDiv.style.display = 'none';
+
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: document.getElementById('email').value,
+            password: document.getElementById('password').value
+          })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          throw new Error(data.error || 'Login fehlgeschlagen.');
+        }
+
+        localStorage.setItem('remindme_token', data.token);
+        localStorage.setItem('remindme_practice', JSON.stringify(data.practice));
+        window.location.href = 'dashboard.html';
+      } catch (err) {
+        errorDiv.textContent = err.message;
+        errorDiv.style.display = 'block';
+        btn.innerHTML = 'Einloggen';
+        btn.disabled = false;
+      }
+    });
+  </script>
+  <style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+</body>
+</html>

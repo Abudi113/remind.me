@@ -1,0 +1,115 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Practice {
+  id           String   @id @default(uuid())
+  practiceName String
+  email        String   @unique
+  phone        String?
+  passwordHash String
+  reminderText String   @default("Hallo [NAME] 👋\nErinnerung an deinen Termin morgen:\n📅 [DATUM]\n🕐 [UHRZEIT]\n📍 [PRAXISNAME]\n\nPasst der Termin?")
+  status       String   @default("active")
+  createdAt    DateTime @default(now())
+
+  // Relationen
+  patients     Patient[]
+  appointments Appointment[]
+  waitlists    Waitlist[]
+  feedbacks    Feedback[]
+  sessions     Session[]
+  openingHours PracticeOpeningHour[]
+}
+
+model Session {
+  id         String   @id @default(uuid())
+  token      String   @unique
+  practiceId String
+  createdAt  DateTime @default(now())
+
+  practice   Practice @relation(fields: [practiceId], references: [id])
+}
+
+model Patient {
+  id             String   @id @default(uuid())
+  practiceId     String
+  name           String
+  phone          String
+  wantsReminders Boolean  @default(true)
+  createdAt      DateTime @default(now())
+
+  practice       Practice @relation(fields: [practiceId], references: [id])
+  appointments   Appointment[]
+  waitlists      Waitlist[]
+  feedbacks      Feedback[]
+  conversationState ConversationState?
+}
+
+model Appointment {
+  id          String   @id @default(uuid())
+  practiceId  String
+  patientId   String?
+  startTime   DateTime
+  durationMin Int      @default(30)
+  status      String   @default("booked")
+  
+  practice    Practice @relation(fields: [practiceId], references: [id])
+  patient     Patient? @relation(fields: [patientId], references: [id])
+}
+
+model Waitlist {
+  id         String   @id @default(uuid())
+  practiceId String
+  patientId  String
+  preference String   @default("Egal, so schnell wie möglich")
+  addedAt    DateTime @default(now())
+
+  practice   Practice @relation(fields: [practiceId], references: [id])
+  patient    Patient  @relation(fields: [patientId], references: [id])
+}
+
+model Feedback {
+  id         String   @id @default(uuid())
+  practiceId String
+  patientId  String
+  rating     Int
+  comment    String?
+  createdAt  DateTime @default(now())
+
+  practice   Practice @relation(fields: [practiceId], references: [id])
+  patient    Patient  @relation(fields: [patientId], references: [id])
+}
+
+model ConversationState {
+  id                    String    @id @default(uuid())
+  patientId             String    @unique
+  patient               Patient   @relation(fields: [patientId], references: [id])
+  
+  state                 String    @default("IDLE") // IDLE, WAITING_CONFIRMATION, WAITING_RESCHEDULE_CHOICE
+  relatedAppointmentId  String?
+  option1Start          DateTime?
+  option2Start          DateTime?
+  option3Start          DateTime?
+  option1End            DateTime?
+  option2End            DateTime?
+  option3End            DateTime?
+  expiresAt             DateTime?
+  
+  updatedAt             DateTime  @updatedAt
+  createdAt             DateTime  @default(now())
+}
+
+model PracticeOpeningHour {
+  id          String   @id @default(uuid())
+  practiceId  String
+  practice    Practice @relation(fields: [practiceId], references: [id])
+  weekday     Int      // 0=Sonntag, 1=Montag
+  startTime   String   // "08:00"
+  endTime     String   // "17:00"
+  isClosed    Boolean  @default(false)
+}

@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard – remind.me</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="dashboard-body">
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <div class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="nav-logo">
+          <span class="logo-icon">⏰</span>
+          <span class="logo-text">remind<span class="logo-dot">.me</span></span>
+        </a>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <div class="nav-section">Menü</div>
+        <a class="sidebar-link active" data-view="kalender" id="nav-kalender" style="cursor:pointer">
+          <span class="sidebar-icon">📅</span> Kalender
+        </a>
+        <a class="sidebar-link" data-view="warteliste" id="nav-warteliste" style="cursor:pointer">
+          <span class="sidebar-icon">📋</span> Warteliste
+          <span class="sidebar-badge" id="waitlistBadge" style="display:none">0</span>
+        </a>
+        <a class="sidebar-link" data-view="patienten" id="nav-patienten" style="cursor:pointer">
+          <span class="sidebar-icon">👥</span> Patienten
+        </a>
+        <a class="sidebar-link" data-view="einstellungen" id="nav-einstellungen" style="cursor:pointer">
+          <span class="sidebar-icon">⚙️</span> Einstellungen
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="#" class="sidebar-link" id="logoutBtn">
+          <span class="sidebar-icon">🔓</span> Abmelden
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+      
+      <!-- KALENDER VIEW -->
+      <div id="view-kalender" class="dashboard-view active">
+        <header class="dashboard-topbar">
+          <div class="topbar-left">
+            <h1>Kalender</h1>
+            <p id="kalender-week-range">Woche vom ...</p>
+          </div>
+          <div class="topbar-right">
+            <button class="btn btn-outline" id="btn-today" style="padding: 10px 20px;">Heute</button>
+            <div class="date-nav">
+              <button class="icon-btn" id="btn-prev-week">←</button>
+              <button class="icon-btn" id="btn-next-week">→</button>
+            </div>
+            <button class="btn btn-primary" id="btn-add-appointment">+ Neuer Termin</button>
+            <div class="user-avatar" id="userAvatarKalender">P</div>
+          </div>
+        </header>
+
+        <div class="calendar-container">
+          <div class="calendar-header" id="calendarHeader">
+            <div class="time-col-header">Zeit</div>
+            <div class="day-col"><span class="day-name">Mo</span><span class="day-number">00</span></div>
+            <div class="day-col"><span class="day-name">Di</span><span class="day-number">00</span></div>
+            <div class="day-col"><span class="day-name">Mi</span><span class="day-number">00</span></div>
+            <div class="day-col"><span class="day-name">Do</span><span class="day-number">00</span></div>
+            <div class="day-col"><span class="day-name">Fr</span><span class="day-number">00</span></div>
+          </div>
+
+          <div class="calendar-body">
+            <div class="time-labels">
+               <div class="time-label">08:00</div>
+               <div class="time-label">09:00</div>
+               <div class="time-label">10:00</div>
+               <div class="time-label">11:00</div>
+               <div class="time-label">12:00</div>
+               <div class="time-label">13:00</div>
+               <div class="time-label">14:00</div>
+               <div class="time-label">15:00</div>
+               <div class="time-label">16:00</div>
+               <div class="time-label">17:00</div>
+               <div class="time-label">18:00</div>
+               <div class="time-label">19:00</div>
+               <div class="time-label">20:00</div>
+               <div class="time-label">21:00</div>
+               <div class="time-label">22:00</div>
+            </div>
+            
+            <div class="calendar-grid" id="calendarGrid">
+               <div class="grid-row"></div><div class="grid-row"></div><div class="grid-row"></div><div class="grid-row"></div><div class="grid-row"></div>
+               <div class="grid-row"></div><div class="grid-row"></div><div class="grid-row"></div><div class="grid-row"></div><div class="grid-row"></div>
+               <div class="grid-row"></div><div class="grid-row"></div><div class="grid-row"></div><div class="grid-row"></div><div class="grid-row"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WARTELISTE VIEW -->
+      <div id="view-warteliste" class="dashboard-view">
+        <header class="dashboard-topbar">
+          <div class="topbar-left">
+            <h1>Warteliste</h1>
+            <p id="waitlist-subtitle">Patienten warten auf einen Termin</p>
+          </div>
+          <div class="topbar-right">
+            <button class="btn btn-primary" id="btn-add-waitlist">+ Patient hinzufügen</button>
+            <div class="user-avatar" id="userAvatarWarteliste">P</div>
+          </div>
+        </header>
+        <div class="view-content" id="waitlistContent">
+          <div class="loading-skeleton">
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PATIENTEN VIEW -->
+      <div id="view-patienten" class="dashboard-view">
+        <header class="dashboard-topbar">
+          <div class="topbar-left">
+            <h1>Patienten</h1>
+            <p id="patients-subtitle">Ihre Patientenakte und Übersicht</p>
+          </div>
+          <div class="topbar-right">
+            <button class="btn btn-primary" id="btn-add-patient">+ Neuer Patient</button>
+            <div class="user-avatar" id="userAvatarPatienten">P</div>
+          </div>
+        </header>
+        <div class="view-content" id="patientsContent">
+          <div class="loading-skeleton">
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EINSTELLUNGEN VIEW -->
+      <div id="view-einstellungen" class="dashboard-view">
+        <header class="dashboard-topbar">
+          <div class="topbar-left">
+            <h1>Einstellungen</h1>
+            <p>Konfiguration und Praxisdetails</p>
+          </div>
+          <div class="topbar-right">
+            <button class="btn btn-primary" id="btn-save-settings">Speichern</button>
+            <div class="user-avatar" id="userAvatarSettings">P</div>
+          </div>
+        </header>
+        <div class="view-content">
+          <div class="settings-grid">
+            <div class="settings-card">
+              <h3>🏥 Praxis-Details</h3>
+              <div class="form-group">
+                <label>Praxisname</label>
+                <input type="text" id="settingPraxisName" placeholder="Meine Praxis">
+              </div>
+              <div class="form-group">
+                <label>E-Mail</label>
+                <input type="email" id="settingEmail" readonly style="opacity:0.5; cursor:not-allowed;">
+              </div>
+              <div class="form-group">
+                <label>Telefon</label>
+                <input type="tel" id="settingPhone" placeholder="+49 89 123456">
+              </div>
+            </div>
+            <div class="settings-card" style="display: none;">
+               <!-- Removed Reminder settings as standard template will be used -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ADD APPOINTMENT MODAL -->
+  <div id="addAppointmentModal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Neuer Termin</h2>
+        <button class="modal-close" onclick="closeModal('addAppointmentModal')">×</button>
+      </div>
+      <form id="newAppointmentForm">
+        <div class="form-group">
+          <label>Patientenname</label>
+          <input type="text" id="pName" required placeholder="z.B. Anna Müller">
+        </div>
+        <div class="form-group">
+          <label>Telefonnummer (WhatsApp)</label>
+          <input type="text" id="pPhone" required placeholder="+49...">
+        </div>
+        <div class="form-group">
+          <label>Datum & Uhrzeit</label>
+          <input type="datetime-local" id="pDateTime" required>
+        </div>
+        <div class="form-group">
+          <label>Dauer (Minuten)</label>
+          <select id="pDuration" style="width:100%; padding:10px; background:#0A0E27; border:1px solid rgba(255,255,255,0.1); border-radius:6px; color:white;">
+            <option value="15">15 min</option>
+            <option value="30" selected>30 min</option>
+            <option value="45">45 min</option>
+            <option value="60">60 min</option>
+            <option value="90">90 min</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="saveAppointmentBtn">Speichern</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADD PATIENT MODAL -->
+  <div id="addPatientModal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Neuer Patient</h2>
+        <button class="modal-close" onclick="closeModal('addPatientModal')">×</button>
+      </div>
+      <form id="newPatientForm">
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" id="patientNameInput" required placeholder="z.B. Max Mustermann">
+        </div>
+        <div class="form-group">
+          <label>Telefonnummer (WhatsApp)</label>
+          <input type="text" id="patientPhoneInput" required placeholder="+49...">
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="savePatientBtn">Patient anlegen</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADD WAITLIST MODAL -->
+  <div id="addWaitlistModal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Zur Warteliste hinzufügen</h2>
+        <button class="modal-close" onclick="closeModal('addWaitlistModal')">×</button>
+      </div>
+      <form id="newWaitlistForm">
+        <div class="form-group">
+          <label>Patientenname</label>
+          <input type="text" id="wlPatientName" required placeholder="z.B. Sara Meier">
+        </div>
+        <div class="form-group">
+          <label>Telefonnummer</label>
+          <input type="text" id="wlPatientPhone" required placeholder="+49...">
+        </div>
+        <div class="form-group">
+          <label>Terminwunsch</label>
+          <select id="wlPreference" style="width:100%; padding:10px; background:#0A0E27; border:1px solid rgba(255,255,255,0.1); border-radius:6px; color:white;">
+            <option value="Egal, so schnell wie möglich">Egal, so schnell wie möglich</option>
+            <option value="Vormittags (Mo-Fr)">Vormittags (Mo-Fr)</option>
+            <option value="Nachmittags (Mo-Fr)">Nachmittags (Mo-Fr)</option>
+            <option value="Montags">Montags</option>
+            <option value="Dienstags">Dienstags</option>
+            <option value="Mittwochs">Mittwochs</option>
+            <option value="Donnerstags">Donnerstags</option>
+            <option value="Freitags">Freitags</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="saveWaitlistBtn">Zur Warteliste</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- GUIDED TOUR OVERLAY -->
+  <div id="tourOverlay" class="tour-overlay" style="display:none;">
+    <div class="tour-backdrop" id="tourBackdrop"></div>
+    <div class="tour-tooltip" id="tourTooltip">
+      <div class="tour-tooltip-content">
+        <div class="tour-step-indicator" id="tourStepIndicator"></div>
+        <h3 id="tourTitle"></h3>
+        <p id="tourDescription"></p>
+        <div class="tour-actions">
+          <button class="btn btn-ghost tour-skip" id="tourSkip">Überspringen</button>
+          <button class="btn btn-primary tour-next" id="tourNext">Weiter</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // GLOBAL HELPERS
+    // ==========================================
+    const API_BASE = '';
+    let authToken = localStorage.getItem('remindme_token');
+    let practiceData = JSON.parse(localStorage.getItem('remindme_practice') || 'null');
+
+    function authHeaders() {
+      return { 'Content-Type': 'application/json', 'Authorization': `Bearer ${authToken}` };
+    }
+
+    async function apiFetch(url, options = {}) {
+      options.headers = { ...authHeaders(), ...options.headers };
+      const res = await fetch(API_BASE + url, options);
+      if (res.status === 401) {
+        localStorage.removeItem('remindme_token');
+        localStorage.removeItem('remindme_practice');
+        window.location.href = 'login.html';
+        return;
+      }
+      return res;
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = `toast toast-${type}`;
+      const icons = { success: '✅', error: '❌', info: 'ℹ️' };
+      toast.innerHTML = `<span class="toast-icon">${icons[type] || '✅'}</span><span>${message}</span>`;
+      container.appendChild(toast);
+      requestAnimationFrame(() => toast.classList.add('toast-visible'));
+      setTimeout(() => {
+        toast.classList.remove('toast-visible');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+
+    function openModal(id) {
+      document.getElementById(id).style.display = 'flex';
+    }
+
+    // ==========================================
+    // AUTH GUARD
+    // ==========================================
+    if (!authToken) {
+      window.location.href = 'login.html';
+    }
+
+    // ==========================================
+    // MAIN INITIALIZATION
+    // ==========================================
+    document.addEventListener('DOMContentLoaded', async () => {
+      // Validate session
+      try {
+        const meRes = await apiFetch('/api/auth/me');
+        if (!meRes) return;
+        practiceData = await meRes.json();
+        localStorage.setItem('remindme_practice', JSON.stringify(practiceData));
+      } catch (e) {
+        console.error('Session validation failed:', e);
+        localStorage.removeItem('remindme_token');
+        window.location.href = 'login.html';
+        return;
+      }
+
+      // Set user avatars
+      const initial = (practiceData.practiceName || 'P').charAt(0).toUpperCase();
+      document.querySelectorAll('.user-avatar').forEach(el => el.textContent = initial);
+
+      // ==========================================
+      // 1. SIDEBAR NAVIGATION
+      // ==========================================
+      const links = document.querySelectorAll('.sidebar-link[data-view]');
+      const views = document.querySelectorAll('.dashboard-view');
+      
+      links.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetView = link.getAttribute('data-view');
+          links.forEach(l => l.classList.remove('active'));
+          link.classList.add('active');
+          views.forEach(view => {
+            view.classList.remove('active');
+            if (view.id === 'view-' + targetView) view.classList.add('active');
+          });
+
+          // Lazy-load views when switching
+          if (targetView === 'warteliste') loadWaitlist();
+          if (targetView === 'patienten') loadPatients();
+          if (targetView === 'einstellungen') loadSettings();
+        });
+      });
+
+      // ==========================================
+      // 2. CALENDAR STATE & NAVIGATION
+      // ==========================================
+      let currentWeekOffset = 0;
+      let appointments = [];
+
+      function getMondayOfWeek(offset = 0) {
+        const now = new Date();
+        const day = now.getDay();
+        const diff = (day === 0 ? -6 : 1) - day;
+        const monday = new Date(now);
+        monday.setDate(now.getDate() + diff + (offset * 7));
+        monday.setHours(0, 0, 0, 0);
+        return monday;
+      }
+
+      function updateCalendarHeaders() {
+        const monday = getMondayOfWeek(currentWeekOffset);
+        const friday = new Date(monday);
+        friday.setDate(monday.getDate() + 4);
+        
+        const formatDate = (d) => d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
+        document.getElementById('kalender-week-range').innerHTML = 
+          `Woche vom ${formatDate(monday)} – ${formatDate(friday)}`;
+        
+        const dayCols = document.querySelectorAll('#calendarHeader .day-col');
+        const today = new Date();
+        const dayNames = ['Mo', 'Di', 'Mi', 'Do', 'Fr'];
+        
+        dayCols.forEach((col, index) => {
+          col.classList.remove('active');
+          const colDate = new Date(monday);
+          colDate.setDate(monday.getDate() + index);
+          col.querySelector('.day-name').textContent = dayNames[index];
+          col.querySelector('.day-number').textContent = colDate.toLocaleDateString('de-DE', { day: '2-digit' });
+          if (colDate.toDateString() === today.toDateString()) col.classList.add('active');
+        });
+      }
+
+      document.getElementById('btn-prev-week').addEventListener('click', () => {
+        currentWeekOffset--;
+        updateCalendarHeaders();
+        loadAppointments();
+      });
+
+      document.getElementById('btn-next-week').addEventListener('click', () => {
+        currentWeekOffset++;
+        updateCalendarHeaders();
+        loadAppointments();
+      });
+
+      document.getElementById('btn-today').addEventListener('click', () => {
+        currentWeekOffset = 0;
+        updateCalendarHeaders();
+        loadAppointments();
+      });
+
+      // ==========================================
+      // 3. APPOINTMENTS
+      // ==========================================
+      const grid = document.getElementById('calendarGrid');
+
+      async function loadAppointments() {
+        try {
+          const res = await apiFetch('/api/appointments');
+          if (!res) return;
+          appointments = await res.json();
+          renderAppointments();
+        } catch (e) {
+          console.error("API Load Error:", e);
+        }
+      }
+
+      function renderAppointments() {
+        document.querySelectorAll('#calendarGrid .event').forEach(el => el.remove());
+        
+        const monday = getMondayOfWeek(currentWeekOffset);
+        const sunday = new Date(monday);
+        sunday.setDate(monday.getDate() + 6);
+
+        appointments.forEach(app => {
+          const appDate = new Date(app.startTime);
+          
+          // Only render if in current week
+          if (appDate < monday || appDate > sunday) return;
+          
+          const dayOfWeek = appDate.getDay();
+          if (dayOfWeek === 0 || dayOfWeek === 6) return;
+          const gridColumn = dayOfWeek;
+
+          const hours = appDate.getHours();
+          const mins = appDate.getMinutes();
+          const topPx = (hours - 8) * 100 + (mins / 60) * 100;
+          const heightPx = (app.durationMin / 60) * 100;
+
+          const el = document.createElement('div');
+          let statusClass = 'e-blue';
+          if (app.status === 'cancelled') statusClass = 'e-red';
+          if (app.status === 'confirmed') statusClass = 'e-green';
+          if (app.status === 'free') statusClass = 'e-yellow';
+
+          el.className = `event ${statusClass}`;
+          el.style.gridColumn = gridColumn;
+          el.style.gridRow = '1 / -1';
+          el.style.alignSelf = 'start';
+          el.style.marginTop = `${topPx}px`;
+          el.style.height = `${Math.max(20, heightPx - 2)}px`;
+          el.style.position = 'relative';
+
+          const endTime = new Date(appDate.getTime() + app.durationMin * 60000);
+          const fmtTime = (d) => `${d.getHours().toString().padStart(2,'0')}:${d.getMinutes().toString().padStart(2,'0')}`;
+
+          el.innerHTML = `
+             <div class="event-title">${app.status === 'free' ? 'Termin Frei' : (app.patient?.name || 'Blockiert')}</div>
+             <div class="event-time">${fmtTime(appDate)} – ${fmtTime(endTime)}</div>
+             ${app.status === 'cancelled' ? '<div class="event-user">Abgesagt</div>' : ''}
+          `;
+
+          el.addEventListener('click', () => {
+            if (confirm(`Termin${app.patient?.name ? ' von ' + app.patient.name : ''} am ${fmtTime(appDate)} Uhr endgültig löschen?`)) {
+              deleteAppointment(app.id);
+            }
+          });
+
+          grid.appendChild(el);
+        });
+      }
+
+      async function cancelAppointment(id) {
+        try {
+          await apiFetch(`/api/appointments/${id}/cancel`, { method: 'POST' });
+          showToast('Termin abgesagt – Warteliste wird überprüft.', 'info');
+          loadAppointments();
+        } catch(e) {
+          showToast('Fehler beim Absagen.', 'error');
+        }
+      }
+
+      async function deleteAppointment(id) {
+        try {
+          await apiFetch(`/api/appointments/${id}`, { method: 'DELETE' });
+          showToast('Termin endgültig gelöscht.', 'success');
+          loadAppointments();
+        } catch(e) {
+          showToast('Fehler beim Löschen.', 'error');
+        }
+      }
+
+      // ==========================================
+      // 4. ADD APPOINTMENT MODAL
+      // ==========================================
+      document.getElementById('btn-add-appointment').addEventListener('click', () => {
+        document.getElementById('pDateTime').value = new Date(new Date().setHours(10,0,0,0)).toISOString().slice(0,16);
+        openModal('addAppointmentModal');
+      });
+
+      document.getElementById('newAppointmentForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('saveAppointmentBtn');
+        btn.innerHTML = 'Wird gespeichert...';
+        btn.disabled = true;
+
+        try {
+          const res = await apiFetch('/api/appointments', {
+            method: 'POST',
+            body: JSON.stringify({
+              patientName: document.getElementById('pName').value,
+              patientPhone: document.getElementById('pPhone').value,
+              startTime: document.getElementById('pDateTime').value,
+              durationMin: parseInt(document.getElementById('pDuration').value)
+            })
+          });
+
+          if (!res.ok) {
+            const data = await res.json();
+            throw new Error(data.error);
+          }
+
+          closeModal('addAppointmentModal');
+          document.getElementById('newAppointmentForm').reset();
+          showToast('Termin erfolgreich erstellt!');
+          loadAppointments();
+        } catch (err) {
+          showToast(err.message || 'Fehler beim Erstellen.', 'error');
+        }
+        btn.innerHTML = 'Speichern';
+        btn.disabled = false;
+      });
+
+      // ==========================================
+      // 5. PATIENTS
+      // ==========================================
+      async function loadPatients() {
+        const container = document.getElementById('patientsContent');
+        container.innerHTML = '<div class="loading-skeleton"><div class="skeleton-row"></div><div class="skeleton-row"></div></div>';
+
+        try {
+          const res = await apiFetch('/api/patients');
+          if (!res) return;
+          const patients = await res.json();
+          
+          document.getElementById('patients-subtitle').textContent = `${patients.length} Patient${patients.length !== 1 ? 'en' : ''} registriert`;
+
+          if (patients.length === 0) {
+            container.innerHTML = `
+              <div class="placeholder-card">
+                <span class="p-icon">👥</span>
+                <h3>Noch keine Patienten</h3>
+                <p>Lege deinen ersten Patienten an oder erstelle einen Termin – Patienten werden automatisch angelegt.</p>
+                <button class="btn btn-primary" onclick="openModal('addPatientModal')" style="margin-top:16px;">+ Ersten Patienten anlegen</button>
+              </div>`;
+            return;
+          }
+
+          container.innerHTML = `<div class="data-grid">${patients.map(p => `
+            <div class="data-card">
+              <div class="data-card-header">
+                <div class="data-card-avatar">${p.name.charAt(0).toUpperCase()}</div>
+                <div class="data-card-info">
+                  <strong>${p.name}</strong>
+                  <span>${p.phone}</span>
+                </div>
+                <button class="data-card-delete" title="Patient löschen" data-patient-id="${p.id}">🗑️</button>
+              </div>
+              <div class="data-card-meta">
+                <div class="meta-item"><span class="meta-label">Termine</span><span class="meta-value">${p._count?.appointments || 0}</span></div>
+                <div class="meta-item"><span class="meta-label">Seit</span><span class="meta-value">${new Date(p.createdAt).toLocaleDateString('de-DE')}</span></div>
+                <div class="meta-item"><span class="meta-label">Reminders</span><span class="meta-value">${p.wantsReminders ? '✅ Aktiv' : '❌ Aus'}</span></div>
+              </div>
+            </div>
+          `).join('')}</div>`;
+
+          // Wire delete buttons
+          container.querySelectorAll('.data-card-delete').forEach(btn => {
+            btn.addEventListener('click', async () => {
+              if (!confirm('Patient und alle zugehörigen Daten löschen?')) return;
+              try {
+                await apiFetch(`/api/patients/${btn.dataset.patientId}`, { method: 'DELETE' });
+                showToast('Patient gelöscht.');
+                loadPatients();
+              } catch (e) {
+                showToast('Fehler beim Löschen.', 'error');
+              }
+            });
+          });
+        } catch (e) {
+          container.innerHTML = '<div class="placeholder-card"><p>Fehler beim Laden der Patienten.</p></div>';
+        }
+      }
+
+      document.getElementById('btn-add-patient').addEventListener('click', () => openModal('addPatientModal'));
+
+      document.getElementById('newPatientForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('savePatientBtn');
+        btn.innerHTML = 'Wird erstellt...';
+        btn.disabled = true;
+
+        try {
+          const res = await apiFetch('/api/patients', {
+            method: 'POST',
+            body: JSON.stringify({
+              name: document.getElementById('patientNameInput').value,
+              phone: document.getElementById('patientPhoneInput').value
+            })
+          });
+
+          if (!res.ok) throw new Error((await res.json()).error);
+
+          closeModal('addPatientModal');
+          document.getElementById('newPatientForm').reset();
+          showToast('Patient erfolgreich angelegt!');
+          loadPatients();
+        } catch (err) {
+          showToast(err.message || 'Fehler.', 'error');
+        }
+        btn.innerHTML = 'Patient anlegen';
+        btn.disabled = false;
+      });
+
+      // ==========================================
+      // 6. WAITLIST
+      // ==========================================
+      async function loadWaitlist() {
+        const container = document.getElementById('waitlistContent');
+        container.innerHTML = '<div class="loading-skeleton"><div class="skeleton-row"></div><div class="skeleton-row"></div></div>';
+
+        try {
+          const res = await apiFetch('/api/waitlist');
+          if (!res) return;
+          const waitlist = await res.json();
+
+          // Update badge
+          const badge = document.getElementById('waitlistBadge');
+          if (waitlist.length > 0) {
+            badge.textContent = waitlist.length;
+            badge.style.display = 'inline-block';
+          } else {
+            badge.style.display = 'none';
+          }
+
+          document.getElementById('waitlist-subtitle').textContent = `${waitlist.length} Patient${waitlist.length !== 1 ? 'en' : ''} warten auf einen Termin`;
+
+          if (waitlist.length === 0) {
+            container.innerHTML = `
+              <div class="placeholder-card">
+                <span class="p-icon">📋</span>
+                <h3>Warteliste leer</h3>
+                <p>Sobald du Patienten zur Warteliste hinzufügst, werden sie hier angezeigt und bei Terminabsagen automatisch benachrichtigt.</p>
+                <button class="btn btn-primary" onclick="openModal('addWaitlistModal')" style="margin-top:16px;">+ Ersten Patienten eintragen</button>
+              </div>`;
+            return;
+          }
+
+          container.innerHTML = `
+            <div class="placeholder-card" style="text-align:left; margin-bottom:24px; padding:20px 24px;">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <span style="font-size:1.5rem;">🔄</span>
+                <div>
+                  <strong>Automatische Nachbesetzung aktiv</strong>
+                  <p style="margin:4px 0 0; font-size:0.85rem;">Sobald ein Termin abgesagt wird, werden diese Patienten automatisch per WhatsApp benachrichtigt.</p>
+                </div>
+              </div>
+            </div>
+            <div class="waitlist-mock">${waitlist.map(w => `
+              <div class="w-item">
+                <div class="w-info">
+                  <strong>${w.patient.name}</strong>
+                  <span style="font-size:0.8rem; color:#6B6F8D;">${w.patient.phone}</span><br>
+                  Sucht: ${w.preference}
+                </div>
+                <div class="w-action">
+                  <button class="btn btn-outline wl-remove-btn" data-wl-id="${w.id}" style="padding:6px 12px; font-size:0.8rem;">Entfernen</button>
+                </div>
+              </div>
+            `).join('')}</div>`;
+
+          container.querySelectorAll('.wl-remove-btn').forEach(btn => {
+            btn.addEventListener('click', async () => {
+              try {
+                await apiFetch(`/api/waitlist/${btn.dataset.wlId}`, { method: 'DELETE' });
+                showToast('Von Warteliste entfernt.');
+                loadWaitlist();
+              } catch (e) {
+                showToast('Fehler.', 'error');
+              }
+            });
+          });
+        } catch (e) {
+          container.innerHTML = '<div class="placeholder-card"><p>Fehler beim Laden.</p></div>';
+        }
+      }
+
+      document.getElementById('btn-add-waitlist').addEventListener('click', () => openModal('addWaitlistModal'));
+
+      document.getElementById('newWaitlistForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('saveWaitlistBtn');
+        btn.innerHTML = 'Wird hinzugefügt...';
+        btn.disabled = true;
+
+        try {
+          const res = await apiFetch('/api/waitlist', {
+            method: 'POST',
+            body: JSON.stringify({
+              patientName: document.getElementById('wlPatientName').value,
+              patientPhone: document.getElementById('wlPatientPhone').value,
+              preference: document.getElementById('wlPreference').value
+            })
+          });
+
+          if (!res.ok) throw new Error((await res.json()).error);
+
+          closeModal('addWaitlistModal');
+          document.getElementById('newWaitlistForm').reset();
+          showToast('Patient zur Warteliste hinzugefügt!');
+          loadWaitlist();
+        } catch (err) {
+          showToast(err.message || 'Fehler.', 'error');
+        }
+        btn.innerHTML = 'Zur Warteliste';
+        btn.disabled = false;
+      });
+
+      // ==========================================
+      // 7. SETTINGS
+      // ==========================================
+      function loadSettings() {
+        document.getElementById('settingPraxisName').value = practiceData.practiceName || '';
+        document.getElementById('settingEmail').value = practiceData.email || '';
+        document.getElementById('settingPhone').value = practiceData.phone || '';
+      }
+
+      document.getElementById('btn-save-settings').addEventListener('click', async () => {
+        const btn = document.getElementById('btn-save-settings');
+        btn.innerHTML = 'Wird gespeichert...';
+        btn.disabled = true;
+
+        try {
+          const res = await apiFetch('/api/practice', {
+            method: 'PUT',
+            body: JSON.stringify({
+              practiceName: document.getElementById('settingPraxisName').value,
+              phone: document.getElementById('settingPhone').value
+            })
+          });
+
+          if (!res.ok) throw new Error((await res.json()).error);
+          
+          const updated = await res.json();
+          practiceData = { ...practiceData, ...updated };
+          localStorage.setItem('remindme_practice', JSON.stringify(practiceData));
+
+          const newInitial = (practiceData.practiceName || 'P').charAt(0).toUpperCase();
+          document.querySelectorAll('.user-avatar').forEach(el => el.textContent = newInitial);
+
+          showToast('Einstellungen gespeichert!');
+        } catch (err) {
+          showToast(err.message || 'Fehler beim Speichern.', 'error');
+        }
+        btn.innerHTML = 'Speichern';
+        btn.disabled = false;
+      });
+
+      // ==========================================
+      // 8. LOGOUT
+      // ==========================================
+      document.getElementById('logoutBtn').addEventListener('click', async (e) => {
+        e.preventDefault();
+        try {
+          await apiFetch('/api/auth/logout', { method: 'POST' });
+        } catch(e) {}
+        localStorage.removeItem('remindme_token');
+        localStorage.removeItem('remindme_practice');
+        window.location.href = 'login.html';
+      });
+
+      // ==========================================
+      // 9. CURRENT TIME LINE
+      // ==========================================
+      if (grid) {
+        const timeIndicator = document.createElement('div');
+        timeIndicator.className = 'current-time-line';
+        const timeLabel = document.createElement('div');
+        timeLabel.className = 'current-time-label';
+        timeIndicator.appendChild(timeLabel);
+        grid.appendChild(timeIndicator);
+
+        const updateTimeLine = () => {
+          const timeNow = new Date();
+          const h = timeNow.getHours();
+          const m = timeNow.getMinutes();
+          timeLabel.textContent = `${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}`;
+          
+          let topPx = 0;
+          if (h >= 8 && h < 18) topPx = (h - 8) * 100 + (m / 60) * 100;
+          else if (h < 8) topPx = 0;
+          else topPx = 1000;
+          
+          timeIndicator.style.top = `${topPx}px`;
+          
+          const day = timeNow.getDay();
+          timeIndicator.style.display = (day === 0 || day === 6) ? 'none' : 'block';
+        };
+        updateTimeLine();
+        setInterval(updateTimeLine, 60000);
+      }
+
+      // ==========================================
+      // 10. GUIDED ONBOARDING TOUR
+      // ==========================================
+      const tourSteps = [
+        {
+          title: 'Willkommen bei remind.me! 🎉',
+          description: 'Lass uns dir in 60 Sekunden zeigen, wie du das Beste aus deinem Dashboard rausholst.',
+          target: null // No highlight, just welcome
+        },
+        {
+          title: '📅 Dein Kalender',
+          description: 'Hier siehst du alle Termine deiner Praxis auf einen Blick. Klicke auf einen Termin, um ihn abzusagen.',
+          target: '#view-kalender .calendar-container'
+        },
+        {
+          title: '+ Neuer Termin',
+          description: 'Erstelle hier neue Termine für deine Patienten. Name, Telefonnummer und Uhrzeit – fertig!',
+          target: '#btn-add-appointment'
+        },
+        {
+          title: '📋 Warteliste',
+          description: 'Patienten auf der Warteliste werden automatisch per WhatsApp benachrichtigt, sobald ein Termin frei wird.',
+          target: '#nav-warteliste'
+        },
+        {
+          title: '👥 Patienten',
+          description: 'Verwalte hier alle deine Patientendaten. Patienten werden auch automatisch angelegt, wenn du Termine erstellst.',
+          target: '#nav-patienten'
+        },
+        {
+          title: '⚙️ Einstellungen',
+          description: 'Passe deine Praxis-Infos und die WhatsApp-Erinnerungstexte nach deinen Wünschen an.',
+          target: '#nav-einstellungen'
+        },
+        {
+          title: 'Alles bereit! 🚀',
+          description: 'Dein Dashboard ist eingerichtet. Leg jetzt deinen ersten Termin an und lass remind.me den Rest erledigen!',
+          target: null
+        }
+      ];
+
+      let currentTourStep = 0;
+
+      function startTour() {
+        currentTourStep = 0;
+        document.getElementById('tourOverlay').style.display = 'block';
+        showTourStep();
+      }
+
+      function showTourStep() {
+        const step = tourSteps[currentTourStep];
+        const overlay = document.getElementById('tourOverlay');
+        const tooltip = document.getElementById('tourTooltip');
+        const backdrop = document.getElementById('tourBackdrop');
+        
+        document.getElementById('tourTitle').textContent = step.title;
+        document.getElementById('tourDescription').textContent = step.description;
+        
+        // Step indicator dots
+        document.getElementById('tourStepIndicator').innerHTML = tourSteps.map((_, i) => 
+          `<span class="tour-dot ${i === currentTourStep ? 'active' : ''} ${i < currentTourStep ? 'completed' : ''}"></span>`
+        ).join('');
+
+        // Button text
+        const nextBtn = document.getElementById('tourNext');
+        nextBtn.textContent = currentTourStep === tourSteps.length - 1 ? 'Los geht\'s!' : 'Weiter';
+
+        if (step.target) {
+          const targetEl = document.querySelector(step.target);
+          if (targetEl) {
+            const rect = targetEl.getBoundingClientRect();
+            
+            // Position spotlight
+            backdrop.style.clipPath = `polygon(
+              0% 0%, 0% 100%, 
+              ${rect.left - 8}px 100%, ${rect.left - 8}px ${rect.top - 8}px, 
+              ${rect.right + 8}px ${rect.top - 8}px, ${rect.right + 8}px ${rect.bottom + 8}px, 
+              ${rect.left - 8}px ${rect.bottom + 8}px, ${rect.left - 8}px 100%, 
+              100% 100%, 100% 0%
+            )`;
+
+            // Position tooltip near target
+            const tooltipRect = tooltip.getBoundingClientRect();
+            let top = rect.bottom + 16;
+            let left = rect.left;
+
+            // Keep tooltip on screen
+            if (top + 200 > window.innerHeight) top = rect.top - 200;
+            if (left + 360 > window.innerWidth) left = window.innerWidth - 380;
+            if (left < 270) left = 270;
+
+            tooltip.style.top = `${top}px`;
+            tooltip.style.left = `${left}px`;
+            tooltip.style.transform = 'none';
+          }
+        } else {
+          // Center tooltip for welcome/complete steps
+          backdrop.style.clipPath = 'none';
+          tooltip.style.top = '50%';
+          tooltip.style.left = '50%';
+          tooltip.style.transform = 'translate(-50%, -50%)';
+        }
+
+        tooltip.classList.add('tour-tooltip-animate');
+        setTimeout(() => tooltip.classList.remove('tour-tooltip-animate'), 400);
+      }
+
+      document.getElementById('tourNext').addEventListener('click', () => {
+        currentTourStep++;
+        if (currentTourStep >= tourSteps.length) {
+          document.getElementById('tourOverlay').style.display = 'none';
+          showToast('Tour abgeschlossen! Leg deinen ersten Termin an 🎉');
+        } else {
+          showTourStep();
+        }
+      });
+
+      document.getElementById('tourSkip').addEventListener('click', () => {
+        document.getElementById('tourOverlay').style.display = 'none';
+        showToast('Tour übersprungen. Du kannst jederzeit starten!');
+      });
+
+      // ==========================================
+      // 11. BOOTSTRAP
+      // ==========================================
+      updateCalendarHeaders();
+      loadAppointments();
+      loadWaitlist(); // For badge count
+
+      // Check for tour param
+      if (new URLSearchParams(window.location.search).get('tour') === '1') {
+        // Remove param from URL
+        window.history.replaceState({}, '', 'dashboard.html');
+        setTimeout(() => startTour(), 600);
+      }
+    });
+  </script>
+</body>
+</html>

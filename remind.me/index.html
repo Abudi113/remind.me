@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>remind.me – Nie wieder leere Behandlungsräume</title>
+  <meta name="description" content="remind.me erinnert Ihre Patienten automatisch per WhatsApp, füllt Absagen in Echtzeit nach und spart Ihrem Team 5+ Stunden pro Woche. Für Physiotherapie-Praxen im DACH-Raum.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">
+        <span class="logo-icon">⏰</span>
+        <span class="logo-text">remind<span class="logo-dot">.me</span></span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#how-it-works">So funktioniert's</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#pricing">Preise</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <div style="display: flex; gap: 12px; align-items: center;">
+        <a href="login.html" class="btn btn-ghost" style="padding: 8px 20px; font-size: 0.9rem;">Login</a>
+        <a href="register.html" class="nav-cta">Register</a>
+      </div>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Menü öffnen">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+    <div class="container hero-content">
+      <div class="hero-text">
+        <div class="hero-badge">🚀 Für Physiotherapie-Praxen im DACH-Raum</div>
+        <h1>Nie wieder leere<br><span class="gradient-text">Behandlungsräume.</span></h1>
+        <p class="hero-subtitle">remind.me erinnert Ihre Patienten automatisch per WhatsApp, füllt Absagen in Echtzeit nach und spart Ihrem Team <strong>5+ Stunden pro Woche</strong>.</p>
+        <div class="hero-actions">
+          <a href="#cta" class="btn btn-primary btn-lg">
+            14 Tage kostenlos testen
+            <span class="btn-arrow">→</span>
+          </a>
+          <a href="#how-it-works" class="btn btn-ghost btn-lg">
+            <span class="play-icon">▶</span>
+            So funktioniert's
+          </a>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-item">
+            <span class="trust-icon">✓</span> Kein App-Download nötig
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon">✓</span> Setup in 10 Minuten
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon">✓</span> DSGVO-konform
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="phone-mockup">
+          <div class="phone-frame">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="chat-window">
+                <div class="chat-header-bar">
+                  <div class="chat-avatar">⏰</div>
+                  <div class="chat-name">remind.me</div>
+                  <div class="chat-status">online</div>
+                </div>
+                <div class="chat-messages">
+                  <div class="chat-msg bot" id="msg1">
+                    <div class="msg-bubble">
+                      Hallo Max 👋<br><br>
+                      Erinnerung an deinen Termin morgen:<br>
+                      📅 Montag, 07.04.<br>
+                      🕐 14:00 Uhr<br>
+                      📍 Physio Plus München<br><br>
+                      Passt der Termin?
+                    </div>
+                    <div class="msg-time">14:32</div>
+                  </div>
+                  <div class="chat-msg user" id="msg2">
+                    <div class="msg-bubble">NEIN ❌</div>
+                    <div class="msg-time">14:33</div>
+                  </div>
+                  <div class="chat-msg bot" id="msg3">
+                    <div class="msg-bubble">
+                      Alles klar, Max. Termin abgesagt. ✔️<br><br>
+                      Neuer Termin? 📅 physio.plus/buchen
+                    </div>
+                    <div class="msg-time">14:33</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="phone-mockup phone-secondary">
+          <div class="phone-frame">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="chat-window">
+                <div class="chat-header-bar">
+                  <div class="chat-avatar">⏰</div>
+                  <div class="chat-name">remind.me</div>
+                  <div class="chat-status">online</div>
+                </div>
+                <div class="chat-messages">
+                  <div class="chat-msg bot" id="msg4">
+                    <div class="msg-bubble">
+                      🏃 Schnell sein, Lisa!<br><br>
+                      Termin frei geworden:<br>
+                      📅 Montag um 14:00 Uhr<br> 
+                      📍 Physio Plus München<br><br>
+                      Wer zuerst antwortet, bekommt ihn!<br>
+                      👉 Antworte mit JA
+                    </div>
+                    <div class="msg-time">14:34</div>
+                  </div>
+                  <div class="chat-msg user" id="msg5">
+                    <div class="msg-bubble">JA! 🏃</div>
+                    <div class="msg-time">14:35</div>
+                  </div>
+                  <div class="chat-msg bot" id="msg6">
+                    <div class="msg-bubble">
+                      🎉 Du hast den Termin!<br>
+                      📅 Montag um 14:00 Uhr<br>
+                      Bis bald! 😊
+                    </div>
+                    <div class="msg-time">14:35</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="floating-badge badge-1">
+          <span class="badge-num">73%</span>
+          <span class="badge-label">weniger No-Shows</span>
+        </div>
+        <div class="floating-badge badge-2">
+          <span class="badge-num">&lt;5min</span>
+          <span class="badge-label">bis Nachbesetzung</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-wave">
+      <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 60C240 120 480 0 720 60C960 120 1200 0 1440 60V120H0V60Z" fill="var(--bg-secondary)"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Problem Section -->
+  <section class="problem" id="problem">
+    <div class="container">
+      <div class="problem-content">
+        <div class="problem-text">
+          <h2 class="section-label">Das Problem</h2>
+          <h3 class="section-title">Jeder leere Stuhl <span class="gradient-text">kostet Sie Geld.</span></h3>
+          <p class="section-desc">10-20% aller Physiotherapie-Termine fallen kurzfristig aus. Die Behandlungsräume stehen leer, das Team wartet – und der Umsatz fehlt am Monatsende.</p>
+        </div>
+        <div class="cost-calculator">
+          <div class="calc-card">
+            <div class="calc-header">💸 Ihre versteckten Kosten</div>
+            <div class="calc-rows">
+              <div class="calc-row">
+                <span>Stundensatz pro Behandlung</span>
+                <span class="calc-val">80 €</span>
+              </div>
+              <div class="calc-row">
+                <span>Ausfälle pro Woche</span>
+                <span class="calc-val">~5</span>
+              </div>
+              <div class="calc-row">
+                <span>Umsatzverlust pro Woche</span>
+                <span class="calc-val highlight">400 €</span>
+              </div>
+              <div class="calc-row">
+                <span>Umsatzverlust pro Monat</span>
+                <span class="calc-val highlight">1.600 €</span>
+              </div>
+              <div class="calc-row total">
+                <span>Umsatzverlust pro Jahr</span>
+                <span class="calc-val">20.800 €</span>
+              </div>
+            </div>
+            <div class="calc-footer">
+              → Mit remind.me retten Sie <strong>60-80%</strong> dieser Termine.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="container">
+      <h2 class="section-label center">So funktioniert's</h2>
+      <h3 class="section-title center">Drei Schritte. <span class="gradient-text">Null Aufwand.</span></h3>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">01</div>
+          <div class="step-icon">📱</div>
+          <h4>Automatische Erinnerung</h4>
+          <p>24h und 3h vor dem Termin bekommt Ihr Patient eine freundliche WhatsApp-Nachricht. Kein Anruf, kein Aufwand für Ihr Team.</p>
+        </div>
+        <div class="step-connector">
+          <div class="connector-line"></div>
+          <div class="connector-arrow">→</div>
+        </div>
+        <div class="step">
+          <div class="step-number">02</div>
+          <div class="step-icon">❌</div>
+          <h4>1-Klick Absage</h4>
+          <p>Patient kann nicht kommen? Eine Nachricht mit „NEIN" reicht. Der Termin wird sofort als frei markiert.</p>
+        </div>
+        <div class="step-connector">
+          <div class="connector-line"></div>
+          <div class="connector-arrow">→</div>
+        </div>
+        <div class="step">
+          <div class="step-number">03</div>
+          <div class="step-icon">🏃</div>
+          <h4>Echtzeit-Nachbesetzung</h4>
+          <p>Wartelisten-Patienten werden sofort benachrichtigt. Wer zuerst antwortet, bekommt den Termin. Automatisch.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features" id="features">
+    <div class="container">
+      <h2 class="section-label center">Features</h2>
+      <h3 class="section-title center">Alles, was Ihre Praxis <span class="gradient-text">braucht.</span></h3>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">⏰</div>
+          <h4>Smart Reminders</h4>
+          <p>Automatische Erinnerungen 24h und 3h vor dem Termin per WhatsApp oder SMS. Patienten bestätigen mit einem Wort.</p>
+          <div class="feature-tag">Kernfeature</div>
+        </div>
+        <div class="feature-card featured">
+          <div class="feature-icon">🔄</div>
+          <h4>Echtzeit-Nachbesetzung</h4>
+          <p>Bei Absage werden alle passenden Wartelisten-Patienten gleichzeitig benachrichtigt. First come, first serve – in unter 5 Minuten vergeben.</p>
+          <div class="feature-tag">🔥 Killer-Feature</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📋</div>
+          <h4>Intelligente Warteliste</h4>
+          <p>Patienten tragen sich auf die Warteliste ein – mit Wunschtag und Zeitraum. Das System matcht automatisch passende freie Termine.</p>
+          <div class="feature-tag">Automatisch</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⭐</div>
+          <h4>Feedback & Bewertungen</h4>
+          <p>Nach Behandlungsende: automatische Feedback-Anfrage. Zufriedene Patienten bekommen direkt den Google-Bewertungslink.</p>
+          <div class="feature-tag">Wachstum</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📅</div>
+          <h4>Kalender-Integration</h4>
+          <p>Funktioniert mit Ihrem bestehenden Google Calendar. Kein Umstieg auf neue Software nötig.</p>
+          <div class="feature-tag">Einfach</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🩺</div>
+          <h4>Serien-Erkennung</h4>
+          <p>Erkennt automatisch, wenn eine Behandlungsserie endet (z.B. 10/10 Termine) und fragt nach weiteren Terminen oder Feedback.</p>
+          <div class="feature-tag">Smart</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat" data-target="73">
+          <div class="stat-number"><span class="counter">0</span>%</div>
+          <div class="stat-label">weniger No-Shows</div>
+        </div>
+        <div class="stat" data-target="5">
+          <div class="stat-number">&lt;<span class="counter">0</span> Min</div>
+          <div class="stat-label">bis Nachbesetzung</div>
+        </div>
+        <div class="stat" data-target="10">
+          <div class="stat-number"><span class="counter">0</span> Min</div>
+          <div class="stat-label">Setup-Zeit</div>
+        </div>
+        <div class="stat" data-target="0">
+          <div class="stat-number">0 €</div>
+          <div class="stat-label">Mehraufwand für Ihr Team</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <h2 class="section-label center">Preise</h2>
+      <h3 class="section-title center">Transparent. Fair. <span class="gradient-text">Ab 79€/Monat.</span></h3>
+      <p class="section-desc center">Alle Pakete mit 14 Tage kostenloser Testphase. Monatlich kündbar. Kein Setup-Fee.</p>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="price-header">
+            <h4>Starter</h4>
+            <p class="price-desc">Für den Einstieg</p>
+          </div>
+          <div class="price-amount">
+            <span class="price-currency">€</span>
+            <span class="price-value">79</span>
+            <span class="price-period">/Monat</span>
+          </div>
+          <ul class="price-features">
+            <li><span class="check">✓</span> Smart Reminders (24h + 3h)</li>
+            <li><span class="check">✓</span> WhatsApp-Benachrichtigungen</li>
+            <li><span class="check">✓</span> 1-Klick Bestätigung & Absage</li>
+            <li><span class="check">✓</span> Praxis-Benachrichtigungen</li>
+            <li><span class="check">✓</span> Google Calendar Integration</li>
+            <li class="disabled"><span class="cross">–</span> Warteliste & Nachbesetzung</li>
+            <li class="disabled"><span class="cross">–</span> Feedback & Bewertungen</li>
+          </ul>
+          <a href="#cta" class="btn btn-outline">Kostenlos testen</a>
+        </div>
+        <div class="price-card popular">
+          <div class="popular-badge">Beliebteste Wahl</div>
+          <div class="price-header">
+            <h4>Professional</h4>
+            <p class="price-desc">Maximaler Umsatzschutz</p>
+          </div>
+          <div class="price-amount">
+            <span class="price-currency">€</span>
+            <span class="price-value">149</span>
+            <span class="price-period">/Monat</span>
+          </div>
+          <ul class="price-features">
+            <li><span class="check">✓</span> Alles aus Starter</li>
+            <li><span class="check">✓</span> Intelligente Warteliste</li>
+            <li><span class="check star">🔥</span> Echtzeit-Nachbesetzung</li>
+            <li><span class="check">✓</span> SMS Fallback</li>
+            <li><span class="check">✓</span> Serien-Erkennung</li>
+            <li><span class="check">✓</span> Prioritäts-Support</li>
+            <li class="disabled"><span class="cross">–</span> Feedback & Reports</li>
+          </ul>
+          <a href="#cta" class="btn btn-primary">Kostenlos testen</a>
+        </div>
+        <div class="price-card">
+          <div class="price-header">
+            <h4>Premium</h4>
+            <p class="price-desc">Das Komplettpaket</p>
+          </div>
+          <div class="price-amount">
+            <span class="price-currency">€</span>
+            <span class="price-value">199</span>
+            <span class="price-period">/Monat</span>
+          </div>
+          <ul class="price-features">
+            <li><span class="check">✓</span> Alles aus Professional</li>
+            <li><span class="check">✓</span> Automatisches Feedback</li>
+            <li><span class="check">✓</span> Google-Bewertungen</li>
+            <li><span class="check">✓</span> Nachsorge-Check (4 Wochen)</li>
+            <li><span class="check">✓</span> Wöchentliche Reports</li>
+            <li><span class="check">✓</span> Persönlicher Account Manager</li>
+            <li><span class="check">✓</span> Multi-Therapeuten Support</li>
+          </ul>
+          <a href="#cta" class="btn btn-outline">Kostenlos testen</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <h2 class="section-label center">FAQ</h2>
+      <h3 class="section-title center">Häufige <span class="gradient-text">Fragen.</span></h3>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question" id="faq-btn-1">
+            <span>Brauche ich eine neue Praxissoftware?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer" id="faq-answer-1">
+            <p>Nein! remind.me ist ein Add-on, das mit Ihrem bestehenden Google Calendar funktioniert. Sie müssen nichts an Ihrem Praxisalltag ändern.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" id="faq-btn-2">
+            <span>Müssen meine Patienten eine App installieren?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer" id="faq-answer-2">
+            <p>Nein. Alles läuft über WhatsApp – das haben 95% Ihrer Patienten bereits. Für den Rest gibt es SMS als Fallback.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" id="faq-btn-3">
+            <span>Wie schnell kann ich starten?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer" id="faq-answer-3">
+            <p>Das Setup dauert weniger als 10 Minuten. Wir richten alles für Sie ein. Am selben Tag gehen die ersten Erinnerungen raus.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" id="faq-btn-4">
+            <span>Was ist mit Datenschutz (DSGVO)?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer" id="faq-answer-4">
+            <p>remind.me ist vollständig DSGVO-konform. Alle Daten werden auf EU-Servern verarbeitet. Wir stellen den Auftragsverarbeitungsvertrag (AVV) und unterstützen Sie beim Patienten-Opt-in.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" id="faq-btn-5">
+            <span>Funktioniert das mit meiner Praxissoftware?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer" id="faq-answer-5">
+            <p>remind.me funktioniert als eigenständiges Add-on über Google Calendar. Es ersetzt Ihre Praxissoftware nicht, sondern ergänzt sie. Direkte Integrationen mit gängiger Praxissoftware sind in Planung.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" id="faq-btn-6">
+            <span>Was passiert nach den 14 Tagen Testphase?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer" id="faq-answer-6">
+            <p>Sie wählen einfach ein Paket. Monatlich kündbar, keine Mindestlaufzeit. Wenn Sie nicht überzeugt sind, zahlen Sie nichts.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="cta">
+    <div class="container">
+      <div class="cta-card">
+        <h2>Bereit, Terminausfälle zu <span class="gradient-text">eliminieren?</span></h2>
+        <p>Starten Sie jetzt mit 14 Tagen kostenloser Testphase. Kein Risiko, keine Kreditkarte, kein Setup-Fee.</p>
+        <form class="cta-form" id="ctaForm">
+          <div class="form-row">
+            <input type="text" placeholder="Ihr Name" id="ctaName" required>
+            <input type="text" placeholder="Praxisname" id="ctaPraxis" required>
+          </div>
+          <div class="form-row">
+            <input type="email" placeholder="E-Mail-Adresse" id="ctaEmail" required>
+            <input type="tel" placeholder="Telefon (optional)" id="ctaPhone">
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg btn-full" id="ctaSubmit">
+            🚀 Jetzt kostenlos starten
+          </button>
+          <p class="form-note">Wir melden uns innerhalb von 24h bei Ihnen. Kein Spam, versprochen.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <span class="logo-icon">⏰</span>
+          <span class="logo-text">remind<span class="logo-dot">.me</span></span>
+          <p>Automatische Termin-Erinnerungen & Echtzeit-Nachbesetzung für Physiotherapie-Praxen.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h5>Produkt</h5>
+            <a href="#features">Features</a>
+            <a href="#pricing">Preise</a>
+            <a href="#faq">FAQ</a>
+          </div>
+          <div class="footer-col">
+            <h5>Rechtliches</h5>
+            <a href="#">Impressum</a>
+            <a href="#">Datenschutz</a>
+            <a href="#">AGB</a>
+          </div>
+          <div class="footer-col">
+            <h5>Kontakt</h5>
+            <a href="mailto:hallo@remind.me">hallo@remind.me</a>
+            <a href="tel:+4989123456">+49 89 123456</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 remind.me – Made with ❤️ in Deutschland</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+node_modules/
+prisma/dev.db
+config.js
+test-debug.js
+test-send.js
+test-template.js
+*.log
