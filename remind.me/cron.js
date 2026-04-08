@@ -2,14 +2,16 @@ const cron = require('node-cron');
 const { PrismaClient } = require('@prisma/client');
 const prisma = new PrismaClient();
 const https = require('https');
-const config = require('./config');
 
 // ==========================================
 // META WHATSAPP CLOUD API
 // ==========================================
 function sendMetaWhatsApp(phone, text) {
-  if (!config.META_ACCESS_TOKEN || config.META_ACCESS_TOKEN === "DEIN_META_ACCESS_TOKEN") {
-    console.log("[Meta API] Senden übersprungen (API-Token fehlt in config.js).");
+  const META_ACCESS_TOKEN = process.env.META_ACCESS_TOKEN;
+  const META_PHONE_NUMBER_ID = process.env.META_PHONE_NUMBER_ID;
+
+  if (!META_ACCESS_TOKEN || META_ACCESS_TOKEN === "DEIN_META_ACCESS_TOKEN") {
+    console.log("[Meta API] Senden übersprungen (API-Token fehlt).");
     return;
   }
   
@@ -27,10 +29,10 @@ function sendMetaWhatsApp(phone, text) {
   const options = {
     hostname: 'graph.facebook.com',
     port: 443,
-    path: `/v21.0/${config.META_PHONE_NUMBER_ID}/messages`,
+    path: `/v21.0/${META_PHONE_NUMBER_ID}/messages`,
     method: 'POST',
     headers: {
-      'Authorization': `Bearer ${config.META_ACCESS_TOKEN}`,
+      'Authorization': `Bearer ${META_ACCESS_TOKEN}`,
       'Content-Type': 'application/json',
       'Content-Length': Buffer.byteLength(payload)
     }
@@ -80,7 +82,7 @@ function startCronJobs() {
         const msg = `Hallo ${testApp.patient.name} 👋,\nErinnerung an deinen Termin am ${dateStr} um ${timeStr} Uhr.\nBitte antworte mit JA oder NEIN, um den Termin zu bestätigen oder abzusagen.`;
         
         // Die Nummer verwenden, falls fest in config eingetragen, ansonsten patient.phone
-        const phoneToSend = config.TEST_PHONE_NUMBER || testApp.patient.phone;
+        const phoneToSend = process.env.TEST_PHONE_NUMBER || testApp.patient.phone;
         
         sendMetaWhatsApp(phoneToSend, msg);
         
